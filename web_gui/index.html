@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOAR AI Diagnostics - Dual Mode</title>
+
+    <!-- Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it@13.0.1/dist/markdown-it.min.js"></script>
+    <!-- Code highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar for conversations -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>🔍 SOAR AI Diagnostics</h2>
+                <button class="btn-new-conversation" id="newConversationBtn">
+                    ➕ New Conversation
+                </button>
+            </div>
+
+            <div class="conversations-list" id="conversationsList">
+                <!-- Conversations will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Main content area -->
+        <div class="main-content">
+            <!-- Header with cost tracking -->
+            <div class="header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                    <h1 id="conversationTitle">New Conversation</h1>
+                </div>
+                <div class="header-right">
+                    <div class="cost-display" id="costDisplay">
+                        <span class="cost-label">Session Cost:</span>
+                        <span class="cost-value" id="sessionCost">$0.00</span>
+                    </div>
+                    <div class="token-display" id="tokenDisplay">
+                        <span class="token-label">Tokens:</span>
+                        <span class="token-value" id="tokenValue">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode Selector Tabs -->
+            <div class="mode-tabs">
+                <button class="mode-tab active" data-mode="container" id="containerTab">
+                    📦 Container Diagnostics
+                </button>
+                <button class="mode-tab" data-mode="playbook" id="playbookTab">
+                    📋 Playbook Analyzer
+                </button>
+            </div>
+
+            <!-- Messages area -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-message">
+                    <h2>👋 Welcome to SOAR AI Diagnostics</h2>
+                    <!DOCTYPE html>
+                    <html lang="en">
+
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        <title>SOAR AI Diagnostics - Dual Mode</title>
+
+                        <!-- Markdown rendering -->
+                        <script src="https://cdn.jsdelivr.net/npm/markdown-it@13.0.1/dist/markdown-it.min.js"></script>
+                        <!-- Code highlighting -->
+                        <link rel="stylesheet"
+                            href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+                        <script
+                            src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+                        <link rel="stylesheet" href="styles.css">
+                    </head>
+
+                    <body>
+                        <div class="app-container">
+                            <!-- Sidebar for conversations -->
+                            <div class="sidebar" id="sidebar">
+                                <div class="sidebar-header">
+                                    <h2>🔍 SOAR AI Diagnostics</h2>
+                                    <button class="btn-new-conversation" id="newConversationBtn">
+                                        ➕ New Conversation
+                                    </button>
+                                </div>
+
+                                <div class="conversations-list" id="conversationsList">
+                                    <!-- Conversations will be loaded here -->
+                                </div>
+                            </div>
+
+                            <!-- Main content area -->
+                            <div class="main-content">
+                                <!-- Header with cost tracking -->
+                                <div class="header">
+                                    <div class="header-left">
+                                        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                                        <h1 id="conversationTitle">New Conversation</h1>
+                                    </div>
+                                    <div class="header-right">
+                                        <div class="cost-display" id="costDisplay">
+                                            <span class="cost-label">Session Cost:</span>
+                                            <span class="cost-value" id="sessionCost">$0.00</span>
+                                        </div>
+                                        <div class="token-display" id="tokenDisplay">
+                                            <span class="token-label">Tokens:</span>
+                                            <span class="token-value" id="tokenValue">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mode Selector Tabs -->
+                                <div class="mode-tabs">
+                                    <button class="mode-tab active" data-mode="container" id="containerTab">
+                                        📦 Container Diagnostics
+                                    </button>
+                                    <button class="mode-tab" data-mode="playbook" id="playbookTab">
+                                        📋 Playbook Analyzer
+                                    </button>
+                                </div>
+
+                                <!-- Messages area -->
+                                <div class="messages-container" id="messagesContainer">
+                                    <div class="welcome-message">
+                                        <h2>👋 Welcome to SOAR AI Diagnostics</h2>
+                                        <p>Choose your analysis mode:</p>
+                                        <ul>
+                                            <li><strong>Container Diagnostics:</strong> Analyze playbook runs and
+                                                actions for a specific
+                                                container</li>
+                                            <li><strong>Playbook Analyzer:</strong> Analyze a playbook's performance
+                                                across multiple
+                                                containers</li>
+                                            <li>AI can make iterative API calls to investigate issues (Agentic Mode)
+                                            </li>
+                                            <li>Track costs and token usage in real-time</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Input area -->
+                                <div class="input-area">
+                                    <!-- Container Diagnostics Mode -->
+                                    <div class="mode-content" id="containerMode">
+                                        <div class="input-group">
+                                            <label for="containerId">Container ID:</label>
+                                            <input type="number" id="containerId"
+                                                placeholder="Enter container ID (e.g., 446458)" />
+                                        </div>
+
+                                        <div class="input-group">
+                                            <label for="aiProvider">AI Provider:</label>
+                                            <select id="aiProvider">
+                                                <option value="grok">Grok (X.AI)</option>
+                                                <option value="openai">OpenAI</option>
+                                                <option value="gemini">Gemini</option>
+                                                <option value="anthropic">Anthropic</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="input-group checkbox-group">
+                                            <label>
+                                                <input type="checkbox" id="lastBatchOnly" checked />
+                                                Last Batch Only
+                                            </label>
+                                            <label>
+                                                <input type="checkbox" id="agenticMode" />
+                                                🤖 Agentic Mode (AI makes API calls)
+                                            </label>
+                                            <label>
+                                                <input type="checkbox" id="continueConversation" />
+                                                Continue Conversation
+                                            </label>
+                                        </div>
+
+                                        <div class="input-group">
+                                            <label for="customPrompt">Custom Prompt (optional):</label>
+                                            <textarea id="customPrompt" rows="2"
+                                                placeholder="e.g., Focus on playbook failures..."></textarea>
+                                        </div>
+
+                                        <button class="btn-analyze" id="analyzeBtn">
+                                            🚀 Analyze Container
+                                        </button>
+                                    </div>
+
+                                    <!-- Playbook Analyzer Mode -->
+                                    <div class="mode-content hidden" id="playbookMode">
+                                        <div class="input-group">
+                                            <label for="playbookIdentifier">Playbook Name or ID:</label>
+                                            <input type="text" id="playbookIdentifier"
+                                                placeholder="Enter playbook name or ID" />
+                                        </div>
+
+                                        <div class="input-group">
+                                            <label for="runLimit">Number of Runs to Analyze:</label>
+                                            <input type="number" id="runLimit" value="10" min="1" max="50" />
+                                        </div>
+
+                                        <div class="input-group">
+                                            <label for="playbookAiProvider">AI Provider:</label>
+                                            <select id="playbookAiProvider">
+                                                <option value="grok">Grok (X.AI)</option>
+                                                <option value="openai">OpenAI</option>
+                                                <option value="gemini">Gemini</option>
+                                                <option value="anthropic">Anthropic</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="input-group checkbox-group">
+                                            <label>
+                                                <input type="checkbox" id="playbookAgenticMode" checked />
+                                                🤖 Agentic Mode (AI makes API calls)
+                                            </label>
+                                        </div>
+
+                                        <div class="input-group">
+                                            <label for="playbookCustomPrompt">Custom Prompt (optional):</label>
+                                            <textarea id="playbookCustomPrompt" rows="2"
+                                                placeholder="e.g., Focus on performance issues..."></textarea>
+                                        </div>
+
+                                        <button class="btn-analyze" id="analyzePlaybookBtn">
+                                            🚀 Analyze Playbook
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <script src="app.js?v=2"></script>
+                    </body>
+
+                    </html>

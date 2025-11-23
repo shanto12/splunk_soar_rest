@@ -1,0 +1,10 @@
+[build-system]
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-mock>=3.10.0",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/example/splunk-soar-rest"
+"Bug Tracker" = "https://github.com/example/splunk-soar-rest/issues"
