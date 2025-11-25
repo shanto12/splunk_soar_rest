@@ -6,3 +6,4 @@ build-backend = "setuptools.build_meta"
 name = "splunk-soar-rest"
 version = "1.0.0"
 description = "Comprehensive Python REST API client for Splunk SOAR with AI-powered diagnostics"
+dynamic = ["readme", "license", "authors", "maintainers", "classifiers", "keywords", "urls", "dependencies", "optional-dependencies", "requires-python"]
