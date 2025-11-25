@@ -1,6 +1,11 @@
 [build-system]
 requires = ["setuptools>=45", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "splunk-soar-rest"
+version = "1.0.0"
+description = "Comprehensive Python REST API client for Splunk SOAR with AI-powered diagnostics"
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0.0",
