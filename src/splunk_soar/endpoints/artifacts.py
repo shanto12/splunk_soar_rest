@@ -1,11 +1,14 @@
 from typing import Dict, Any, List, Optional
 
+
 class ArtifactEndpoint:
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/artifact'
+        self.endpoint = "/rest/artifact"
 
-    def create(self, container_id: int, cef: Dict[str, Any], **kwargs) -> Dict[str, Any]:
+    def create(
+        self, container_id: int, cef: Dict[str, Any], **kwargs
+    ) -> Dict[str, Any]:
         """
         Create a new artifact.
 
@@ -17,11 +20,7 @@ class ArtifactEndpoint:
         Returns:
             Dict[str, Any]: The created artifact data.
         """
-        data = {
-            'container_id': container_id,
-            'cef': cef,
-            **kwargs
-        }
+        data = {"container_id": container_id, "cef": cef, **kwargs}
         return self.client.post(self.endpoint, json=data)
 
     def get(self, artifact_id: int) -> Dict[str, Any]:
@@ -87,13 +86,15 @@ class ArtifactEndpoint:
         for artifact_data in artifacts:
             try:
                 result = self.create(**artifact_data)
-                results.append({'success': True, 'data': result})
+                results.append({"success": True, "data": result})
             except Exception as e:
-                results.append({'success': False, 'error': str(e), 'data': artifact_data})
-        
+                results.append(
+                    {"success": False, "error": str(e), "data": artifact_data}
+                )
+
         return {
-            'total': len(artifacts),
-            'successful': sum(1 for r in results if r['success']),
-            'failed': sum(1 for r in results if not r['success']),
-            'results': results
+            "total": len(artifacts),
+            "successful": sum(1 for r in results if r["success"]),
+            "failed": sum(1 for r in results if not r["success"]),
+            "results": results,
         }

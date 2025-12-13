@@ -1,21 +1,28 @@
 from typing import Dict, Any, List, Optional
 
+
 class WorkbookEndpoint:
     """
     Endpoint for managing workbooks and workbook templates.
     Workbooks are response plans linked to containers.
     """
-    
+
     def __init__(self, client):
         self.client = client
         # Note: /rest/workbook and /rest/workflow are aliases
-        self.workbook_endpoint = '/rest/workflow'
-        self.template_endpoint = '/rest/workbook_template'
-        self.phase_endpoint = '/rest/workbook_phase'
-        self.task_endpoint = '/rest/workbook_task'
+        self.workbook_endpoint = "/rest/workflow"
+        self.template_endpoint = "/rest/workbook_template"
+        self.phase_endpoint = "/rest/workbook_phase"
+        self.task_endpoint = "/rest/workbook_task"
 
     # Workbook Template Operations
-    def create_template(self, name: str, phases: List[Dict[str, Any]], is_default: bool = False, **kwargs) -> Dict[str, Any]:
+    def create_template(
+        self,
+        name: str,
+        phases: List[Dict[str, Any]],
+        is_default: bool = False,
+        **kwargs,
+    ) -> Dict[str, Any]:
         """
         Create a new workbook template.
 
@@ -29,10 +36,10 @@ class WorkbookEndpoint:
             Dict[str, Any]: The created template data.
         """
         data = {
-            'name': name,
-            'phases': phases,
-            'is_default_case_template': is_default,
-            **kwargs
+            "name": name,
+            "phases": phases,
+            "is_default_case_template": is_default,
+            **kwargs,
         }
         return self.client.post(self.template_endpoint, json=data)
 
@@ -86,7 +93,9 @@ class WorkbookEndpoint:
         return self.client.delete(f"{self.template_endpoint}/{template_id}")
 
     # Workbook Operations
-    def create(self, container_id: int, template_id: Optional[int] = None, **kwargs) -> Dict[str, Any]:
+    def create(
+        self, container_id: int, template_id: Optional[int] = None, **kwargs
+    ) -> Dict[str, Any]:
         """
         Create a workbook for a container.
 
@@ -98,12 +107,9 @@ class WorkbookEndpoint:
         Returns:
             Dict[str, Any]: The created workbook data.
         """
-        data = {
-            'container_id': container_id,
-            **kwargs
-        }
+        data = {"container_id": container_id, **kwargs}
         if template_id:
-            data['template_id'] = template_id
+            data["template_id"] = template_id
         return self.client.post(self.workbook_endpoint, json=data)
 
     def get(self, workbook_id: int) -> Dict[str, Any]:
@@ -156,7 +162,9 @@ class WorkbookEndpoint:
         return self.client.delete(f"{self.workbook_endpoint}/{workbook_id}")
 
     # Phase Operations
-    def add_phase(self, workbook_id: int, name: str, order: int, **kwargs) -> Dict[str, Any]:
+    def add_phase(
+        self, workbook_id: int, name: str, order: int, **kwargs
+    ) -> Dict[str, Any]:
         """
         Add a phase to a workbook.
 
@@ -169,16 +177,13 @@ class WorkbookEndpoint:
         Returns:
             Dict[str, Any]: The created phase data.
         """
-        data = {
-            'workbook': workbook_id,
-            'name': name,
-            'order': order,
-            **kwargs
-        }
+        data = {"workbook": workbook_id, "name": name, "order": order, **kwargs}
         return self.client.post(self.phase_endpoint, json=data)
 
     # Task Operations
-    def add_task(self, phase_id: int, name: str, order: int, **kwargs) -> Dict[str, Any]:
+    def add_task(
+        self, phase_id: int, name: str, order: int, **kwargs
+    ) -> Dict[str, Any]:
         """
         Add a task to a workbook phase.
 
@@ -191,12 +196,7 @@ class WorkbookEndpoint:
         Returns:
             Dict[str, Any]: The created task data.
         """
-        data = {
-            'phase': phase_id,
-            'name': name,
-            'order': order,
-            **kwargs
-        }
+        data = {"phase": phase_id, "name": name, "order": order, **kwargs}
         return self.client.post(self.task_endpoint, json=data)
 
     def update_task(self, task_id: int, **kwargs) -> Dict[str, Any]:

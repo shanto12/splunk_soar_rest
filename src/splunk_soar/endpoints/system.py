@@ -1,14 +1,15 @@
 from typing import Dict, Any, List, Optional
 
+
 class SystemEndpoint:
     """
     Endpoint for system settings and configuration.
     """
-    
+
     def __init__(self, client):
         self.client = client
-        self.settings_endpoint = '/rest/system_settings'
-        self.status_endpoint = '/rest/system_info'
+        self.settings_endpoint = "/rest/system_settings"
+        self.status_endpoint = "/rest/system_info"
 
     # System Settings Operations
     def get_settings(self) -> Dict[str, Any]:
@@ -51,9 +52,9 @@ class SystemEndpoint:
         """
         info = self.get_info()
         return {
-            'version': info.get('version'),
-            'build': info.get('build'),
-            'product': info.get('product_name')
+            "version": info.get("version"),
+            "build": info.get("build"),
+            "product": info.get("product_name"),
         }
 
 
@@ -61,10 +62,10 @@ class UserSettingsEndpoint:
     """
     Endpoint for user-specific settings and preferences.
     """
-    
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/user_settings'
+        self.endpoint = "/rest/user_settings"
 
     def get(self, user_id: int) -> Dict[str, Any]:
         """

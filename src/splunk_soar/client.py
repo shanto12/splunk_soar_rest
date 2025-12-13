@@ -15,16 +15,33 @@ from .endpoints.administration import AdministrationEndpoint
 from .endpoints.roles import RoleEndpoint
 from .endpoints.system import SystemEndpoint, UserSettingsEndpoint
 from .endpoints.audit import AuditEndpoint
-from .endpoints.advanced import (AggregationEndpoint, ApprovalEndpoint, 
-                                  IndicatorEndpoint, EvidenceEndpoint, SearchEndpoint)
-from .endpoints.integration import (AppEndpoint, CEFEndpoint, CustomFunctionEndpoint)
-from .endpoints.system_advanced import (ClusteringEndpoint, FeatureFlagEndpoint,
-                                         TenantEndpoint, NotificationEndpoint, SeverityEndpoint,
-                                         SCMEndpoint, StatusEndpoint, WarmStandbyEndpoint)
+from .endpoints.advanced import (
+    AggregationEndpoint,
+    ApprovalEndpoint,
+    IndicatorEndpoint,
+    EvidenceEndpoint,
+    SearchEndpoint,
+)
+from .endpoints.integration import AppEndpoint, CEFEndpoint, CustomFunctionEndpoint
+from .endpoints.system_advanced import (
+    ClusteringEndpoint,
+    FeatureFlagEndpoint,
+    TenantEndpoint,
+    NotificationEndpoint,
+    SeverityEndpoint,
+    SCMEndpoint,
+    StatusEndpoint,
+    WarmStandbyEndpoint,
+)
 from .exceptions import (
-    SoarAPIError, SoarAuthenticationError, SoarAuthorizationError,
-    SoarNotFoundError, SoarValidationError, SoarServerError,
-    SoarConnectionError, SoarTimeoutError
+    SoarAPIError,
+    SoarAuthenticationError,
+    SoarAuthorizationError,
+    SoarNotFoundError,
+    SoarValidationError,
+    SoarServerError,
+    SoarConnectionError,
+    SoarTimeoutError,
 )
 from .rate_limiter import RateLimiter
 
@@ -38,17 +55,17 @@ class SoarClient:
     """
 
     def __init__(
-        self, 
-        url: str, 
-        username: Optional[str] = None, 
-        password: Optional[str] = None, 
-        token: Optional[str] = None, 
+        self,
+        url: str,
+        username: Optional[str] = None,
+        password: Optional[str] = None,
+        token: Optional[str] = None,
         verify: bool = True,
         timeout: int = 30,
         max_retries: int = 3,
         backoff_factor: float = 1.0,
         rate_limit: float = 0,  # 0 = no rate limiting
-        read_only: bool = False  # NEW: Read-only mode for safe debugging
+        read_only: bool = False,  # NEW: Read-only mode for safe debugging
     ):
         """
         Initialize the SoarClient.
@@ -65,31 +82,40 @@ class SoarClient:
             rate_limit (float, optional): Maximum API calls per second. 0 = no limit. Defaults to 0.
             read_only (bool, optional): Enable read-only mode (blocks all write operations). Defaults to False.
         """
-        self.base_url = url.rstrip('/')
+        self.base_url = url.rstrip("/")
         self.session = requests.Session()
         self.session.verify = verify
         self.timeout = timeout
         self.read_only = read_only  # Store read-only mode
-        
+
         # Initialize rate limiter
         self.rate_limiter = RateLimiter(calls_per_second=rate_limit)
 
         # Configure retry strategy with exponential backoff
         from requests.adapters import HTTPAdapter
         from urllib3.util.retry import Retry
-        
+
         retry_strategy = Retry(
             total=max_retries,
             backoff_factor=backoff_factor,
             status_forcelist=[429, 500, 502, 503, 504],  # Retry on these status codes
-            allowed_methods=["HEAD", "GET", "PUT", "DELETE", "OPTIONS", "TRACE", "POST", "PATCH"]
+            allowed_methods=[
+                "HEAD",
+                "GET",
+                "PUT",
+                "DELETE",
+                "OPTIONS",
+                "TRACE",
+                "POST",
+                "PATCH",
+            ],
         )
         adapter = HTTPAdapter(max_retries=retry_strategy)
         self.session.mount("https://", adapter)
         self.session.mount("http://", adapter)
 
         if token:
-            self.session.headers.update({'ph-auth-token': token})
+            self.session.headers.update({"ph-auth-token": token})
             logger.info("Initialized SOAR client with token authentication")
         elif username and password:
             self.session.auth = (username, password)
@@ -97,18 +123,22 @@ class SoarClient:
         else:
             raise ValueError("Either (username, password) or token must be provided.")
 
-        logger.info(f"Retry strategy: max_retries={max_retries}, backoff_factor={backoff_factor}")
+        logger.info(
+            f"Retry strategy: max_retries={max_retries}, backoff_factor={backoff_factor}"
+        )
         if rate_limit > 0:
             logger.info(f"Rate limiting enabled: {rate_limit} calls/second")
         if read_only:
-            logger.warning("⚠️  READ-ONLY MODE ENABLED - All write operations will be blocked")
+            logger.warning(
+                "⚠️  READ-ONLY MODE ENABLED - All write operations will be blocked"
+            )
 
         # Initialize core endpoints
         self.containers = ContainerEndpoint(self)
         self.artifacts = ArtifactEndpoint(self)
         self.playbooks = PlaybookEndpoint(self)
         self.actions = ActionEndpoint(self)
-        
+
         # Initialize high-priority endpoints
         self.lists = ListEndpoint(self)
         self.notes = NoteEndpoint(self)
@@ -116,26 +146,26 @@ class SoarClient:
         self.workbooks = WorkbookEndpoint(self)
         self.assets = AssetEndpoint(self)
         self.users = UserEndpoint(self)
-        
+
         # Initialize management endpoints
         self.administration = AdministrationEndpoint(self)
         self.roles = RoleEndpoint(self)
         self.system = SystemEndpoint(self)
         self.user_settings = UserSettingsEndpoint(self)
         self.audit = AuditEndpoint(self)
-        
+
         # Initialize advanced feature endpoints
         self.aggregation = AggregationEndpoint(self)
         self.approvals = ApprovalEndpoint(self)
         self.indicators = IndicatorEndpoint(self)
         self.evidence = EvidenceEndpoint(self)
         self.search = SearchEndpoint(self)
-        
+
         # Initialize integration endpoints
         self.apps = AppEndpoint(self)
         self.cef = CEFEndpoint(self)
         self.custom_functions = CustomFunctionEndpoint(self)
-        
+
         # Initialize system-level endpoints
         self.clustering = ClusteringEndpoint(self)
         self.feature_flags = FeatureFlagEndpoint(self)
@@ -146,7 +176,9 @@ class SoarClient:
         self.status = StatusEndpoint(self)
         self.warm_standby = WarmStandbyEndpoint(self)
 
-    def paginate(self, endpoint: str, page_size: int = 100, max_pages: int = None, **kwargs):
+    def paginate(
+        self, endpoint: str, page_size: int = 100, max_pages: int = None, **kwargs
+    ):
         """
         Auto-paginate through all results from an endpoint.
 
@@ -165,47 +197,43 @@ class SoarClient:
         """
         page = 0
         total_fetched = 0
-        
+
         while True:
             # Check if we've reached max_pages
             if max_pages and page >= max_pages:
                 break
-            
+
             # Fetch current page
-            params = {
-                'page_size': page_size,
-                'page': page,
-                **kwargs
-            }
-            
+            params = {"page_size": page_size, "page": page, **kwargs}
+
             logger.debug(f"Fetching page {page} from {endpoint}")
             result = self.get(endpoint, params=params)
-            
+
             # Handle both dict and list responses
             if isinstance(result, dict):
-                data = result.get('data', [])
-                count = result.get('count', 0)
+                data = result.get("data", [])
+                count = result.get("count", 0)
             elif isinstance(result, list):
                 data = result
                 count = len(result)
             else:
                 break
-            
+
             # Yield individual items
             for item in data:
                 yield item
                 total_fetched += 1
-            
+
             # Check if we've fetched all items
             if not data or total_fetched >= count:
                 break
-            
+
             # Check if this was the last page
             if len(data) < page_size:
                 break
-            
+
             page += 1
-        
+
         logger.debug(f"Pagination complete: fetched {total_fetched} items")
 
     def _request(self, method: str, endpoint: str, **kwargs) -> Dict[str, Any]:
@@ -224,16 +252,16 @@ class SoarClient:
             SoarAPIError: If the request fails.
         """
         url = f"{self.base_url}{endpoint}"
-        
+
         # Set timeout if not provided
-        if 'timeout' not in kwargs:
-            kwargs['timeout'] = self.timeout
-        
+        if "timeout" not in kwargs:
+            kwargs["timeout"] = self.timeout
+
         # Apply rate limiting
         self.rate_limiter.wait()
-        
+
         logger.debug(f"{method} {url}")
-        
+
         try:
             response = self.session.request(method, url, **kwargs)
         except requests.exceptions.Timeout as e:
@@ -245,7 +273,7 @@ class SoarClient:
         except requests.exceptions.RequestException as e:
             logger.error(f"Request failed: {e}")
             raise SoarAPIError(f"Request failed: {str(e)}")
-        
+
         # Handle HTTP errors with custom exceptions
         try:
             response.raise_for_status()
@@ -254,11 +282,11 @@ class SoarClient:
             error_message = str(e)
             try:
                 error_data = response.json()
-                if 'message' in error_data:
+                if "message" in error_data:
                     error_message = f"{error_message} - {error_data['message']}"
             except (ValueError, KeyError):
                 pass
-            
+
             # Raise specific exceptions based on status code
             if response.status_code == 401:
                 logger.error(f"Authentication failed: {url}")
@@ -278,7 +306,7 @@ class SoarClient:
             else:
                 logger.error(f"HTTP error: {url}")
                 raise SoarAPIError(error_message, response)
-        
+
         # Parse JSON response
         try:
             result = response.json()
@@ -290,7 +318,7 @@ class SoarClient:
 
     def get(self, endpoint: str, **kwargs) -> Dict[str, Any]:
         """Make a GET request."""
-        return self._request('GET', endpoint, **kwargs)
+        return self._request("GET", endpoint, **kwargs)
 
     def post(self, endpoint: str, **kwargs) -> Dict[str, Any]:
         """Make a POST request."""
@@ -299,7 +327,7 @@ class SoarClient:
                 "❌ READ-ONLY MODE: POST requests are blocked. "
                 "Initialize client with read_only=False to enable write operations."
             )
-        return self._request('POST', endpoint, **kwargs)
+        return self._request("POST", endpoint, **kwargs)
 
     def put(self, endpoint: str, **kwargs) -> Dict[str, Any]:
         """Make a PUT request."""
@@ -308,7 +336,7 @@ class SoarClient:
                 "❌ READ-ONLY MODE: PUT requests are blocked. "
                 "Initialize client with read_only=False to enable write operations."
             )
-        return self._request('PUT', endpoint, **kwargs)
+        return self._request("PUT", endpoint, **kwargs)
 
     def patch(self, endpoint: str, **kwargs) -> Dict[str, Any]:
         """Make a PATCH request."""
@@ -317,7 +345,7 @@ class SoarClient:
                 "❌ READ-ONLY MODE: PATCH requests are blocked. "
                 "Initialize client with read_only=False to enable write operations."
             )
-        return self._request('PATCH', endpoint, **kwargs)
+        return self._request("PATCH", endpoint, **kwargs)
 
     def delete(self, endpoint: str, **kwargs) -> Dict[str, Any]:
         """Make a DELETE request."""
@@ -326,15 +354,15 @@ class SoarClient:
                 "❌ READ-ONLY MODE: DELETE requests are blocked. "
                 "Initialize client with read_only=False to enable write operations."
             )
-        return self._request('DELETE', endpoint, **kwargs)
+        return self._request("DELETE", endpoint, **kwargs)
 
     def __enter__(self):
         """
         Enter context manager.
-        
+
         Returns:
             SoarClient: The client instance.
-        
+
         Example:
             with SoarClient(url='...', token='...') as client:
                 containers = client.containers.list()
@@ -344,12 +372,12 @@ class SoarClient:
     def __exit__(self, exc_type, exc_val, exc_tb):
         """
         Exit context manager and close session.
-        
+
         Args:
             exc_type: Exception type if an exception occurred.
             exc_val: Exception value if an exception occurred.
             exc_tb: Exception traceback if an exception occurred.
-        
+
         Returns:
             bool: False to propagate exceptions, True to suppress.
         """

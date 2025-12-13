@@ -1,17 +1,20 @@
 from typing import Dict, Any, List, Optional
 
+
 class RoleEndpoint:
     """
     Endpoint for managing roles and permissions.
     """
-    
+
     def __init__(self, client):
         self.client = client
-        self.role_endpoint = '/rest/role'
-        self.permission_endpoint = '/rest/permission'
+        self.role_endpoint = "/rest/role"
+        self.permission_endpoint = "/rest/permission"
 
     # Role Operations
-    def create(self, name: str, permissions: List[int] = None, **kwargs) -> Dict[str, Any]:
+    def create(
+        self, name: str, permissions: List[int] = None, **kwargs
+    ) -> Dict[str, Any]:
         """
         Create a new role.
 
@@ -23,12 +26,9 @@ class RoleEndpoint:
         Returns:
             Dict[str, Any]: The created role data.
         """
-        data = {
-            'name': name,
-            **kwargs
-        }
+        data = {"name": name, **kwargs}
         if permissions:
-            data['permissions'] = permissions
+            data["permissions"] = permissions
         return self.client.post(self.role_endpoint, json=data)
 
     def get(self, role_id: int) -> Dict[str, Any]:

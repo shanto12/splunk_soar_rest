@@ -20,12 +20,12 @@ SOAR_TOOLS = [
                 "properties": {
                     "container_id": {
                         "type": "integer",
-                        "description": "The ID of the container to retrieve"
+                        "description": "The ID of the container to retrieve",
                     }
                 },
-                "required": ["container_id"]
-            }
-        }
+                "required": ["container_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -37,16 +37,16 @@ SOAR_TOOLS = [
                 "properties": {
                     "container_id": {
                         "type": "integer",
-                        "description": "The container ID that the playbook ran on"
+                        "description": "The container ID that the playbook ran on",
                     },
                     "playbook_run_id": {
                         "type": "integer",
-                        "description": "The ID of the specific playbook run (optional - if not provided, returns all runs for the container)"
-                    }
+                        "description": "The ID of the specific playbook run (optional - if not provided, returns all runs for the container)",
+                    },
                 },
-                "required": ["container_id"]
-            }
-        }
+                "required": ["container_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -58,12 +58,12 @@ SOAR_TOOLS = [
                 "properties": {
                     "action_run_id": {
                         "type": "integer",
-                        "description": "The ID of the action run"
+                        "description": "The ID of the action run",
                     }
                 },
-                "required": ["action_run_id"]
-            }
-        }
+                "required": ["action_run_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -75,12 +75,12 @@ SOAR_TOOLS = [
                 "properties": {
                     "artifact_id": {
                         "type": "integer",
-                        "description": "The ID of the artifact"
+                        "description": "The ID of the artifact",
                     }
                 },
-                "required": ["artifact_id"]
-            }
-        }
+                "required": ["artifact_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -92,12 +92,12 @@ SOAR_TOOLS = [
                 "properties": {
                     "container_id": {
                         "type": "integer",
-                        "description": "The ID of the container"
+                        "description": "The ID of the container",
                     }
                 },
-                "required": ["container_id"]
-            }
-        }
+                "required": ["container_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -109,12 +109,12 @@ SOAR_TOOLS = [
                 "properties": {
                     "playbook_id": {
                         "type": "integer",
-                        "description": "The ID of the playbook"
+                        "description": "The ID of the playbook",
                     }
                 },
-                "required": ["playbook_id"]
-            }
-        }
+                "required": ["playbook_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -126,12 +126,12 @@ SOAR_TOOLS = [
                 "properties": {
                     "function_id": {
                         "type": "integer",
-                        "description": "The ID of the custom function"
+                        "description": "The ID of the custom function",
                     }
                 },
-                "required": ["function_id"]
-            }
-        }
+                "required": ["function_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -141,14 +141,11 @@ SOAR_TOOLS = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "app_id": {
-                        "type": "integer",
-                        "description": "The ID of the app"
-                    }
+                    "app_id": {"type": "integer", "description": "The ID of the app"}
                 },
-                "required": ["app_id"]
-            }
-        }
+                "required": ["app_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -160,12 +157,12 @@ SOAR_TOOLS = [
                 "properties": {
                     "container_id": {
                         "type": "integer",
-                        "description": "The ID of the container"
+                        "description": "The ID of the container",
                     }
                 },
-                "required": ["container_id"]
-            }
-        }
+                "required": ["container_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -177,12 +174,12 @@ SOAR_TOOLS = [
                 "properties": {
                     "app_run_id": {
                         "type": "integer",
-                        "description": "The ID of the app run"
+                        "description": "The ID of the app run",
                     }
                 },
-                "required": ["app_run_id"]
-            }
-        }
+                "required": ["app_run_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -194,17 +191,17 @@ SOAR_TOOLS = [
                 "properties": {
                     "playbook_id": {
                         "type": "integer",
-                        "description": "The ID of the playbook"
+                        "description": "The ID of the playbook",
                     },
                     "limit": {
                         "type": "integer",
                         "description": "Maximum number of runs to retrieve (default: 10)",
-                        "default": 10
-                    }
+                        "default": 10,
+                    },
                 },
-                "required": ["playbook_id"]
-            }
-        }
+                "required": ["playbook_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -216,12 +213,12 @@ SOAR_TOOLS = [
                 "properties": {
                     "playbook_id": {
                         "type": "integer",
-                        "description": "The ID of the playbook"
+                        "description": "The ID of the playbook",
                     }
                 },
-                "required": ["playbook_id"]
-            }
-        }
+                "required": ["playbook_id"],
+            },
+        },
     },
     {
         "type": "function",
@@ -233,21 +230,21 @@ SOAR_TOOLS = [
                 "properties": {
                     "playbook_id": {
                         "type": "integer",
-                        "description": "The ID of the playbook"
+                        "description": "The ID of the playbook",
                     },
                     "success_run_id": {
                         "type": "integer",
-                        "description": "ID of a successful run to compare"
+                        "description": "ID of a successful run to compare",
                     },
                     "failed_run_id": {
                         "type": "integer",
-                        "description": "ID of a failed run to compare"
-                    }
+                        "description": "ID of a failed run to compare",
+                    },
                 },
-                "required": ["playbook_id", "success_run_id", "failed_run_id"]
-            }
-        }
-    }
+                "required": ["playbook_id", "success_run_id", "failed_run_id"],
+            },
+        },
+    },
 ]
 
 

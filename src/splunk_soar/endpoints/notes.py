@@ -1,16 +1,25 @@
 from typing import Dict, Any, List, Optional
 
+
 class NoteEndpoint:
     """
     Endpoint for managing notes on containers and tasks.
     Notes are used to document activities and information.
     """
-    
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/note'
+        self.endpoint = "/rest/note"
 
-    def create(self, container_id: int, title: str, content: str, note_format: str = 'markdown', note_type: str = 'general', **kwargs) -> Dict[str, Any]:
+    def create(
+        self,
+        container_id: int,
+        title: str,
+        content: str,
+        note_format: str = "markdown",
+        note_type: str = "general",
+        **kwargs,
+    ) -> Dict[str, Any]:
         """
         Create a new note on a container.
 
@@ -26,16 +35,18 @@ class NoteEndpoint:
             Dict[str, Any]: The created note data.
         """
         data = {
-            'container_id': container_id,
-            'title': title,
-            'content': content,
-            'note_format': note_format,
-            'note_type': note_type,
-            **kwargs
+            "container_id": container_id,
+            "title": title,
+            "content": content,
+            "note_format": note_format,
+            "note_type": note_type,
+            **kwargs,
         }
         return self.client.post(self.endpoint, json=data)
 
-    def create_task_note(self, container_id: int, task_id: int, title: str, content: str, **kwargs) -> Dict[str, Any]:
+    def create_task_note(
+        self, container_id: int, task_id: int, title: str, content: str, **kwargs
+    ) -> Dict[str, Any]:
         """
         Create a note on a specific task.
 
@@ -54,7 +65,7 @@ class NoteEndpoint:
             title=title,
             content=content,
             task_id=task_id,
-            **kwargs
+            **kwargs,
         )
 
     def get(self, note_id: int) -> Dict[str, Any]:

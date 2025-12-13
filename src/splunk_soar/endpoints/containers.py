@@ -1,9 +1,10 @@
 from typing import Dict, Any, List, Optional
 
+
 class ContainerEndpoint:
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/container'
+        self.endpoint = "/rest/container"
 
     def create(self, name: str, label: str, **kwargs) -> Dict[str, Any]:
         """
@@ -17,11 +18,7 @@ class ContainerEndpoint:
         Returns:
             Dict[str, Any]: The created container data.
         """
-        data = {
-            'name': name,
-            'label': label,
-            **kwargs
-        }
+        data = {"name": name, "label": label, **kwargs}
         return self.client.post(self.endpoint, json=data)
 
     def get(self, container_id: int) -> Dict[str, Any]:
@@ -122,7 +119,9 @@ class ContainerEndpoint:
         Returns:
             Dict[str, Any]: The response from the pin operation.
         """
-        return self.client.post('/rest/container_pin', json={'container_id': container_id})
+        return self.client.post(
+            "/rest/container_pin", json={"container_id": container_id}
+        )
 
     def unpin(self, container_id: int) -> Dict[str, Any]:
         """
@@ -135,11 +134,13 @@ class ContainerEndpoint:
             Dict[str, Any]: The response from the unpin operation.
         """
         # Find the pin ID for this container first
-        pins = self.client.get('/rest/container_pin', params={'_filter_container': container_id})
-        if pins.get('count', 0) > 0:
-            pin_id = pins['data'][0]['id']
-            return self.client.delete(f'/rest/container_pin/{pin_id}')
-        return {'success': False, 'message': 'Container is not pinned'}
+        pins = self.client.get(
+            "/rest/container_pin", params={"_filter_container": container_id}
+        )
+        if pins.get("count", 0) > 0:
+            pin_id = pins["data"][0]["id"]
+            return self.client.delete(f"/rest/container_pin/{pin_id}")
+        return {"success": False, "message": "Container is not pinned"}
 
     def get_playbook_runs(self, container_id: int, **kwargs) -> Dict[str, Any]:
         """

@@ -1,14 +1,15 @@
 from typing import Dict, Any, List, Optional
 
+
 class VaultEndpoint:
     """
     Endpoint for managing vault documents (file attachments).
     The vault stores files associated with containers.
     """
-    
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/vault_document'
+        self.endpoint = "/rest/vault_document"
 
     def get(self, vault_id: int) -> Dict[str, Any]:
         """
@@ -82,11 +83,11 @@ class VaultEndpoint:
         """
         doc = self.get(vault_id)
         return {
-            'id': doc.get('id'),
-            'name': doc.get('name'),
-            'size': doc.get('size'),
-            'hash': doc.get('hash'),
-            'container_id': doc.get('container'),
-            'created_time': doc.get('create_time'),
-            'metadata': doc.get('metadata', {})
+            "id": doc.get("id"),
+            "name": doc.get("name"),
+            "size": doc.get("size"),
+            "hash": doc.get("hash"),
+            "container_id": doc.get("container"),
+            "created_time": doc.get("create_time"),
+            "metadata": doc.get("metadata", {}),
         }

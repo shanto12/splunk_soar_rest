@@ -1,11 +1,18 @@
 from typing import Dict, Any, List, Optional
 
+
 class ActionEndpoint:
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/action_run'
+        self.endpoint = "/rest/action_run"
 
-    def run(self, action: str, parameters: Dict[str, Any], container_id: Optional[int] = None, **kwargs) -> Dict[str, Any]:
+    def run(
+        self,
+        action: str,
+        parameters: Dict[str, Any],
+        container_id: Optional[int] = None,
+        **kwargs,
+    ) -> Dict[str, Any]:
         """
         Run an action.
 
@@ -18,15 +25,11 @@ class ActionEndpoint:
         Returns:
             Dict[str, Any]: The action run response.
         """
-        data = {
-            'action': action,
-            'parameters': parameters,
-            **kwargs
-        }
-        
+        data = {"action": action, "parameters": parameters, **kwargs}
+
         if container_id:
-            data['container_id'] = container_id
-        
+            data["container_id"] = container_id
+
         return self.client.post(self.endpoint, json=data)
 
     def get(self, action_run_id: int) -> Dict[str, Any]:
@@ -60,7 +63,7 @@ class ActionEndpoint:
         Returns:
             Dict[str, Any]: The list of apps.
         """
-        return self.client.get('/rest/app')
+        return self.client.get("/rest/app")
 
     def get_action_results(self, action_run_id: int) -> Dict[str, Any]:
         """
@@ -72,7 +75,7 @@ class ActionEndpoint:
         Returns:
             Dict[str, Any]: The action run results including status and output.
         """
-        return self.client.get(f'/rest/action_run/{action_run_id}')
+        return self.client.get(f"/rest/action_run/{action_run_id}")
 
     def get_app_runs(self, action_run_id: int) -> Dict[str, Any]:
         """
@@ -84,7 +87,7 @@ class ActionEndpoint:
         Returns:
             Dict[str, Any]: List of app runs and their results.
         """
-        return self.client.get(f'/rest/action_run/{action_run_id}/app_runs')
+        return self.client.get(f"/rest/action_run/{action_run_id}/app_runs")
 
     def get_app_run_result(self, action_run_id: int, app_run_id: int) -> Dict[str, Any]:
         """
@@ -97,4 +100,6 @@ class ActionEndpoint:
         Returns:
             Dict[str, Any]: Detailed results of the app run.
         """
-        return self.client.get(f'/rest/action_run/{action_run_id}/app_runs/{app_run_id}')
+        return self.client.get(
+            f"/rest/action_run/{action_run_id}/app_runs/{app_run_id}"
+        )

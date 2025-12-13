@@ -1,15 +1,24 @@
 from typing import Dict, Any, List, Optional
 
+
 class UserEndpoint:
     """
     Endpoint for managing users (ph_user).
     """
-    
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/ph_user'
+        self.endpoint = "/rest/ph_user"
 
-    def create(self, username: str, password: str, email: str, first_name: str = '', last_name: str = '', **kwargs) -> Dict[str, Any]:
+    def create(
+        self,
+        username: str,
+        password: str,
+        email: str,
+        first_name: str = "",
+        last_name: str = "",
+        **kwargs,
+    ) -> Dict[str, Any]:
         """
         Create a new user.
 
@@ -25,16 +34,18 @@ class UserEndpoint:
             Dict[str, Any]: The created user data.
         """
         data = {
-            'username': username,
-            'password': password,
-            'email': email,
-            'first_name': first_name,
-            'last_name': last_name,
-            **kwargs
+            "username": username,
+            "password": password,
+            "email": email,
+            "first_name": first_name,
+            "last_name": last_name,
+            **kwargs,
         }
         return self.client.post(self.endpoint, json=data)
 
-    def create_automation_user(self, username: str, allowed_ips: List[str] = None, **kwargs) -> Dict[str, Any]:
+    def create_automation_user(
+        self, username: str, allowed_ips: List[str] = None, **kwargs
+    ) -> Dict[str, Any]:
         """
         Create an automation user (for API access).
 
@@ -46,13 +57,9 @@ class UserEndpoint:
         Returns:
             Dict[str, Any]: The created automation user data with token.
         """
-        data = {
-            'username': username,
-            'type': 'automation',
-            **kwargs
-        }
+        data = {"username": username, "type": "automation", **kwargs}
         if allowed_ips:
-            data['allowed_ips'] = allowed_ips
+            data["allowed_ips"] = allowed_ips
         return self.client.post(self.endpoint, json=data)
 
     def get(self, user_id: int) -> Dict[str, Any]:

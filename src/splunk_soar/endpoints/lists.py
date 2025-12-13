@@ -1,14 +1,15 @@
 from typing import Dict, Any, List, Optional
 
+
 class ListEndpoint:
     """
     Endpoint for managing custom lists (decided_list).
     Custom lists are used in playbooks for decision-making and tracking information.
     """
-    
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/decided_list'
+        self.endpoint = "/rest/decided_list"
 
     def create(self, name: str, content: List[List[str]], **kwargs) -> Dict[str, Any]:
         """
@@ -22,11 +23,7 @@ class ListEndpoint:
         Returns:
             Dict[str, Any]: The created list data.
         """
-        data = {
-            'name': name,
-            'content': content,
-            **kwargs
-        }
+        data = {"name": name, "content": content, **kwargs}
         return self.client.post(self.endpoint, json=data)
 
     def get(self, list_id: int) -> Dict[str, Any]:
@@ -51,7 +48,7 @@ class ListEndpoint:
         Returns:
             Dict[str, Any]: The list data.
         """
-        return self.client.get(self.endpoint, params={'_filter_name': f'"{name}"'})
+        return self.client.get(self.endpoint, params={"_filter_name": f'"{name}"'})
 
     def list(self, **kwargs) -> Dict[str, Any]:
         """
@@ -65,7 +62,9 @@ class ListEndpoint:
         """
         return self.client.get(self.endpoint, params=kwargs)
 
-    def update(self, list_id: int, content: Optional[List[List[str]]] = None, **kwargs) -> Dict[str, Any]:
+    def update(
+        self, list_id: int, content: Optional[List[List[str]]] = None, **kwargs
+    ) -> Dict[str, Any]:
         """
         Update a custom list.
 
@@ -79,7 +78,7 @@ class ListEndpoint:
         """
         data = {}
         if content is not None:
-            data['content'] = content
+            data["content"] = content
         data.update(kwargs)
         return self.client.post(f"{self.endpoint}/{list_id}", json=data)
 
@@ -96,7 +95,7 @@ class ListEndpoint:
         """
         # Get current list
         current_list = self.get(list_id)
-        content = current_list.get('content', [])
+        content = current_list.get("content", [])
         content.append(row)
         return self.update(list_id, content=content)
 

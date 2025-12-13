@@ -2,11 +2,13 @@ from typing import Dict, Any, List, Optional
 
 # Phase 7: System Endpoints
 
+
 class ClusteringEndpoint:
     """Endpoint for cluster node management."""
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/cluster_node'
+        self.endpoint = "/rest/cluster_node"
 
     def list_nodes(self, **kwargs) -> Dict[str, Any]:
         return self.client.get(self.endpoint, params=kwargs)
@@ -17,9 +19,10 @@ class ClusteringEndpoint:
 
 class FeatureFlagEndpoint:
     """Endpoint for feature flags."""
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/feature_flag'
+        self.endpoint = "/rest/feature_flag"
 
     def list(self, **kwargs) -> Dict[str, Any]:
         return self.client.get(self.endpoint, params=kwargs)
@@ -30,12 +33,13 @@ class FeatureFlagEndpoint:
 
 class TenantEndpoint:
     """Endpoint for multi-tenancy management."""
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/tenant'
+        self.endpoint = "/rest/tenant"
 
     def create(self, name: str, **kwargs) -> Dict[str, Any]:
-        return self.client.post(self.endpoint, json={'name': name, **kwargs})
+        return self.client.post(self.endpoint, json={"name": name, **kwargs})
 
     def get(self, tenant_id: int) -> Dict[str, Any]:
         return self.client.get(f"{self.endpoint}/{tenant_id}")
@@ -52,12 +56,15 @@ class TenantEndpoint:
 
 class NotificationEndpoint:
     """Endpoint for system notifications."""
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/notification'
+        self.endpoint = "/rest/notification"
 
     def create(self, message: str, user_id: int, **kwargs) -> Dict[str, Any]:
-        return self.client.post(self.endpoint, json={'message': message, 'user_id': user_id, **kwargs})
+        return self.client.post(
+            self.endpoint, json={"message": message, "user_id": user_id, **kwargs}
+        )
 
     def get(self, notification_id: int) -> Dict[str, Any]:
         return self.client.get(f"{self.endpoint}/{notification_id}")
@@ -66,14 +73,17 @@ class NotificationEndpoint:
         return self.client.get(self.endpoint, params=kwargs)
 
     def mark_read(self, notification_id: int) -> Dict[str, Any]:
-        return self.client.post(f"{self.endpoint}/{notification_id}", json={'read': True})
+        return self.client.post(
+            f"{self.endpoint}/{notification_id}", json={"read": True}
+        )
 
 
 class SeverityEndpoint:
     """Endpoint for severity level management."""
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/severity'
+        self.endpoint = "/rest/severity"
 
     def list(self, **kwargs) -> Dict[str, Any]:
         return self.client.get(self.endpoint, params=kwargs)
@@ -84,9 +94,10 @@ class SeverityEndpoint:
 
 class SCMEndpoint:
     """Endpoint for source control management."""
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/scm'
+        self.endpoint = "/rest/scm"
 
     def list_repositories(self, **kwargs) -> Dict[str, Any]:
         return self.client.get(self.endpoint, params=kwargs)
@@ -100,9 +111,10 @@ class SCMEndpoint:
 
 class StatusEndpoint:
     """Endpoint for container status management."""
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/container_status'
+        self.endpoint = "/rest/container_status"
 
     def list(self, **kwargs) -> Dict[str, Any]:
         return self.client.get(self.endpoint, params=kwargs)
@@ -113,9 +125,10 @@ class StatusEndpoint:
 
 class WarmStandbyEndpoint:
     """Endpoint for warm standby/high availability."""
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/warm_standby'
+        self.endpoint = "/rest/warm_standby"
 
     def get_status(self) -> Dict[str, Any]:
         return self.client.get(self.endpoint)

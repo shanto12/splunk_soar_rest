@@ -1,16 +1,19 @@
 from typing import Dict, Any, List, Optional
 
+
 class AssetEndpoint:
     """
     Endpoint for managing assets (integration configurations).
     Assets represent configured instances of apps.
     """
-    
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/asset'
+        self.endpoint = "/rest/asset"
 
-    def create(self, name: str, product_name: str, configuration: Dict[str, Any], **kwargs) -> Dict[str, Any]:
+    def create(
+        self, name: str, product_name: str, configuration: Dict[str, Any], **kwargs
+    ) -> Dict[str, Any]:
         """
         Create a new asset.
 
@@ -24,10 +27,10 @@ class AssetEndpoint:
             Dict[str, Any]: The created asset data.
         """
         data = {
-            'name': name,
-            'product_name': product_name,
-            'configuration': configuration,
-            **kwargs
+            "name": name,
+            "product_name": product_name,
+            "configuration": configuration,
+            **kwargs,
         }
         return self.client.post(self.endpoint, json=data)
 

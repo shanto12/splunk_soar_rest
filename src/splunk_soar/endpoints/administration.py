@@ -1,14 +1,15 @@
 from typing import Dict, Any, List, Optional
 
+
 class AdministrationEndpoint:
     """
     Endpoint for administration operations (licensing, system configuration).
     """
-    
+
     def __init__(self, client):
         self.client = client
-        self.license_endpoint = '/rest/license'
-        self.indicator_filter_endpoint = '/rest/indicator_cef_filter'
+        self.license_endpoint = "/rest/license"
+        self.indicator_filter_endpoint = "/rest/indicator_cef_filter"
 
     # License Operations
     def get_license(self) -> Dict[str, Any]:
@@ -30,7 +31,7 @@ class AdministrationEndpoint:
         Returns:
             Dict[str, Any]: The response.
         """
-        return self.client.post(self.license_endpoint, json={'license': license_data})
+        return self.client.post(self.license_endpoint, json={"license": license_data})
 
     # Indicator CEF Filter Operations
     def list_indicator_filters(self, **kwargs) -> Dict[str, Any]:
@@ -45,7 +46,9 @@ class AdministrationEndpoint:
         """
         return self.client.get(self.indicator_filter_endpoint, params=kwargs)
 
-    def create_indicator_filter(self, name: str, cef_field: str, filter_type: str, **kwargs) -> Dict[str, Any]:
+    def create_indicator_filter(
+        self, name: str, cef_field: str, filter_type: str, **kwargs
+    ) -> Dict[str, Any]:
         """
         Create an indicator CEF filter.
 
@@ -58,12 +61,7 @@ class AdministrationEndpoint:
         Returns:
             Dict[str, Any]: The created filter data.
         """
-        data = {
-            'name': name,
-            'cef_field': cef_field,
-            'type': filter_type,
-            **kwargs
-        }
+        data = {"name": name, "cef_field": cef_field, "type": filter_type, **kwargs}
         return self.client.post(self.indicator_filter_endpoint, json=data)
 
     def get_indicator_filter(self, filter_id: int) -> Dict[str, Any]:
@@ -89,7 +87,9 @@ class AdministrationEndpoint:
         Returns:
             Dict[str, Any]: The updated filter data.
         """
-        return self.client.post(f"{self.indicator_filter_endpoint}/{filter_id}", json=kwargs)
+        return self.client.post(
+            f"{self.indicator_filter_endpoint}/{filter_id}", json=kwargs
+        )
 
     def delete_indicator_filter(self, filter_id: int) -> Dict[str, Any]:
         """

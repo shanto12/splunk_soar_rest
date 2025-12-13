@@ -1,11 +1,18 @@
 from typing import Dict, Any, Optional
 
+
 class PlaybookEndpoint:
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/playbook_run'
+        self.endpoint = "/rest/playbook_run"
 
-    def run(self, container_id: int, playbook_id: Optional[int] = None, playbook_name: Optional[str] = None, **kwargs) -> Dict[str, Any]:
+    def run(
+        self,
+        container_id: int,
+        playbook_id: Optional[int] = None,
+        playbook_name: Optional[str] = None,
+        **kwargs,
+    ) -> Dict[str, Any]:
         """
         Run a playbook on a container.
 
@@ -18,18 +25,15 @@ class PlaybookEndpoint:
         Returns:
             Dict[str, Any]: The playbook run response.
         """
-        data = {
-            'container_id': container_id,
-            **kwargs
-        }
-        
+        data = {"container_id": container_id, **kwargs}
+
         if playbook_id:
-            data['playbook_id'] = playbook_id
+            data["playbook_id"] = playbook_id
         elif playbook_name:
-            data['playbook'] = playbook_name
+            data["playbook"] = playbook_name
         else:
             raise ValueError("Either playbook_id or playbook_name must be provided.")
-        
+
         return self.client.post(self.endpoint, json=data)
 
     def list(self, **kwargs) -> Dict[str, Any]:
@@ -63,7 +67,7 @@ class PlaybookEndpoint:
         Returns:
             Dict[str, Any]: The list of playbooks.
         """
-        return self.client.get('/rest/playbook')
+        return self.client.get("/rest/playbook")
 
     def export_playbook(self, playbook_id: int, save_to_file: str = None):
         """
@@ -75,7 +79,7 @@ class PlaybookEndpoint:
 
         Returns:
             bytes or Dict[str, Any]: The exported playbook data (TGZ binary format) or success message if saved to file.
-        
+
         Note:
             The export returns a .tgz file (binary). Use save_to_file to save directly to disk,
             or handle the binary response yourself.
@@ -83,15 +87,21 @@ class PlaybookEndpoint:
         url = f"{self.client.base_url}/rest/playbook/{playbook_id}/export"
         response = self.client.session.get(url, timeout=self.client.timeout)
         response.raise_for_status()
-        
+
         if save_to_file:
-            with open(save_to_file, 'wb') as f:
+            with open(save_to_file, "wb") as f:
                 f.write(response.content)
-            return {'success': True, 'message': f'Playbook exported to {save_to_file}', 'size': len(response.content)}
-        
+            return {
+                "success": True,
+                "message": f"Playbook exported to {save_to_file}",
+                "size": len(response.content),
+            }
+
         return response.content
 
-    def import_playbook(self, playbook_data: Dict[str, Any], **kwargs) -> Dict[str, Any]:
+    def import_playbook(
+        self, playbook_data: Dict[str, Any], **kwargs
+    ) -> Dict[str, Any]:
         """
         Import a playbook.
 
@@ -102,7 +112,9 @@ class PlaybookEndpoint:
         Returns:
             Dict[str, Any]: The import response with playbook details.
         """
-        return self.client.post('/rest/import_playbook', json=playbook_data, params=kwargs)
+        return self.client.post(
+            "/rest/import_playbook", json=playbook_data, params=kwargs
+        )
 
     def list_runs_by_container(self, container_id: int, **kwargs) -> Dict[str, Any]:
         """
@@ -127,7 +139,7 @@ class PlaybookEndpoint:
         Returns:
             Dict[str, Any]: Playbook details including metadata and structure.
         """
-        return self.client.get(f'/rest/playbook/{playbook_id}')
+        return self.client.get(f"/rest/playbook/{playbook_id}")
 
     def get_playbook_python_source(self, playbook_id: int) -> str:
         """
@@ -138,13 +150,13 @@ class PlaybookEndpoint:
 
         Returns:
             str: The playbook's Python source code or structure.
-        
+
         Note:
             This retrieves the playbook definition. The actual Python code is generated
             at runtime from the playbook's JSON structure.
         """
         playbook_details = self.get_playbook_details(playbook_id)
-        
+
         # The playbook structure contains the logic
         # You can also export and extract if needed
         return playbook_details

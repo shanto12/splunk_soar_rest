@@ -1,13 +1,14 @@
 from typing import Dict, Any, List, Optional
 
+
 class AuditEndpoint:
     """
     Endpoint for audit logging and tracking.
     """
-    
+
     def __init__(self, client):
         self.client = client
-        self.endpoint = '/rest/audit'
+        self.endpoint = "/rest/audit"
 
     def list(self, **kwargs) -> Dict[str, Any]:
         """
@@ -20,15 +21,11 @@ class AuditEndpoint:
             Dict[str, Any]: The list of audit logs (normalized to dict format).
         """
         result = self.client.get(self.endpoint, params=kwargs)
-        
+
         # Normalize response: some SOAR versions return list instead of dict
         if isinstance(result, list):
-            return {
-                'count': len(result),
-                'data': result,
-                'num_pages': 1
-            }
-        
+            return {"count": len(result), "data": result, "num_pages": 1}
+
         return result
 
     def get(self, audit_id: int) -> Dict[str, Any]:
@@ -92,4 +89,4 @@ class AuditEndpoint:
         Returns:
             Dict[str, Any]: The list of recent audit logs.
         """
-        return self.list(page_size=limit, sort='id', order='desc')
+        return self.list(page_size=limit, sort="id", order="desc")
